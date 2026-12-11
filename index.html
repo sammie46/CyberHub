@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberHub</title>
+  <meta name="description" content="CyberHub: bilingual (BG/EN) cybersecurity articles explained simply and clearly.">
+  <meta name="theme-color" content="#160b2e">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Към съдържанието</a>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#"><img class="logo" src="images/logo.png" alt="" width="32" height="32"><span class="brand-name">Cyber<span class="hub">Hub</span></span></a>
+      <nav id="site-nav" class="nav" data-i18n-aria="navLabel" aria-label="Главно меню">
+        <ul>
+          <li><a href="#" data-route="" data-i18n="navHome">Начало</a></li>
+          <li><a href="#articles" data-route="articles" data-i18n="navArticles">Статии</a></li>
+          <li><a href="#series" data-route="series" data-i18n="navSeries">Поредици</a></li>
+          <li><a href="#about" data-route="about" data-i18n="navAbout">За CyberHub</a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <div id="lang-switch" class="lang" role="group" data-i18n-aria="langLabel" aria-label="Език">
+          <button type="button" data-lang="bg" aria-pressed="true">BG</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button id="menu-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="menu">Меню</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"><div id="app"></div></main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <noscript><p class="noscript">Този сайт изисква JavaScript. / This site requires JavaScript.</p></noscript>
+  <script src="data/articles.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
