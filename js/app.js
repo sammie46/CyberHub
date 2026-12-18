@@ -93,14 +93,27 @@
     var s = seriesById(id);
     var list = articles.filter(function (a) { return a.seriesId === id; });
     return list.sort(function (a, b) {
-      if (s && s.type === 'alphabet') return (a.letter || '') < (b.letter || '') ? -1 : 1;
-      return a.date < b.date ? -1 : 1;
+      if (s && s.type === 'alphabet') {
+        var la = a.letter || '', lb = b.letter || '';
+        if (la !== lb) return la < lb ? -1 : 1;
+      }
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
     });
   }
   function byDate(list, dir) { return list.slice().sort(function (a, b) { return (a.date < b.date ? -1 : 1) * dir; }); }
   function seriesCount(s) {
-    var n = seriesArticles(s.id).length;
-    if (s.type === 'alphabet' && s.total) return fmt(t('letterCount'), { n: n, t: s.total });
+    var list = seriesArticles(s.id);
+    var n = list.length;
+    if (s.type === 'alphabet' && s.total) {
+      var seen = {}, letters = 0;
+      list.forEach(function (a) {
+        if (a.letter && !seen[a.letter]) { seen[a.letter] = true; letters++; }
+      });
+      var base = fmt(t('letterCount'), { n: letters, t: s.total });
+      if (n > letters) return base + ' (' + fmt(t('articleMany'), { n: n }) + ')';
+      return base;
+    }
     return n === 1 ? t('articleOne') : fmt(t('articleMany'), { n: n });
   }
   function seriesHay(s) {
@@ -110,15 +123,26 @@
   }
 
   /* ---------- Споделени части ---------- */
-  function alphabetStrip(seriesId) {
+  function alphabetStrip(seriesId, activeLetter) {
     var published = {};
-    seriesArticles(seriesId).forEach(function (a) { if (a.letter) published[a.letter] = a; });
+    seriesArticles(seriesId).forEach(function (a) {
+      if (!a.letter) return;
+      if (!published[a.letter]) published[a.letter] = [];
+      published[a.letter].push(a);
+    });
     var strip = el('ul', { 'class': 'alphabet', 'aria-label': t('published') });
     'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (ch) {
-      var a = published[ch], li = el('li');
-      if (a) {
-        var l = link('#' + a.id, 'on', [txt(ch)]);
-        l.setAttribute('aria-label', t('letter') + ' ' + ch + ': ' + a.title[lang]);
+      var list = published[ch], li = el('li');
+      if (list && list.length) {
+        var href = list.length === 1 ? '#' + list[0].id : '#series/' + seriesId + '/' + ch;
+        var l = link(href, 'on', [txt(ch)]);
+        if (list.length === 1) {
+          l.setAttribute('aria-label', t('letter') + ' ' + ch + ': ' + list[0].title[lang]);
+        } else {
+          l.setAttribute('aria-label', t('letter') + ' ' + ch + ': ' + fmt(t('articleMany'), { n: list.length }));
+          l.setAttribute('title', list.map(function (x) { return x.title[lang]; }).join(' • '));
+        }
+        if (activeLetter && activeLetter === ch) l.setAttribute('aria-current', 'true');
         li.appendChild(l);
       } else li.appendChild(el('span', { text: ch }));
       strip.appendChild(li);
@@ -283,21 +307,28 @@
     return f;
   }
 
-  function renderSeriesDetail(s) {
+  function renderSeriesDetail(s, activeLetter) {
     var st = state.inner, f = document.createDocumentFragment();
     var all = seriesArticles(s.id), results = el('div'), bits = statusBits();
     var qIn = searchInput('in-q', st.q, function (v) { st.q = v; update(); });
 
     function update() {
       var q = st.q.trim().toLowerCase();
-      var list = all.filter(function (a) { return !q || haystack(a).indexOf(q) !== -1; });
+      var list = all.filter(function (a) {
+        if (activeLetter && a.letter !== activeLetter) return false;
+        return !q || haystack(a).indexOf(q) !== -1;
+      });
       results.textContent = '';
       if (list.length) results.appendChild(grid(list.map(card)));
       bits.empty.hidden = list.length > 0;
-      bits.count.textContent = fmt(t('results'), { n: list.length });
-      bits.clear.hidden = !st.q;
+      bits.count.textContent = (activeLetter ? t('letter') + ' ' + activeLetter + ' · ' : '') + fmt(t('results'), { n: list.length });
+      bits.clear.hidden = !(st.q || activeLetter);
     }
-    bits.clear.addEventListener('click', function () { st.q = ''; qIn.value = ''; update(); qIn.focus(); });
+    bits.clear.addEventListener('click', function () {
+      st.q = ''; qIn.value = '';
+      if (activeLetter) { location.hash = '#series/' + s.id; return; }
+      update(); qIn.focus();
+    });
 
     f.appendChild(el('div', { 'class': 'wrap page-head' }, [
       link('#series', 'back-link', [txt(t('backSeries'))]),
@@ -305,7 +336,7 @@
       el('p', { 'class': 'lede', text: s.description[lang] }),
       el('p', { 'class': 'count-line', text: seriesCount(s) })
     ]));
-    if (s.type === 'alphabet') f.appendChild(el('div', { 'class': 'wrap series-strip' }, [alphabetStrip(s.id)]));
+    if (s.type === 'alphabet') f.appendChild(el('div', { 'class': 'wrap series-strip' }, [alphabetStrip(s.id, activeLetter)]));
     f.appendChild(el('div', { 'class': 'wrap' }, [
       el('h2', { 'class': 'section-title', text: t('seriesIn') }),
       el('div', { 'class': 'controls', role: 'search' }, [field('in-q', t('searchInSeries'), qIn)]),
@@ -489,7 +520,8 @@
     else if (id === '') { active = ''; view = renderHome(); }
     else if (id === 'articles') { active = 'articles'; view = renderArticles(); }
     else if (id === 'series') { active = 'series'; view = renderSeriesCatalog(); }
-    else if (parts[0] === 'series' && parts.length === 2 && seriesById(parts[1])) { active = 'series'; view = renderSeriesDetail(seriesById(parts[1])); }
+    else if (parts[0] === 'series' && parts.length === 2 && seriesById(parts[1])) { active = 'series'; view = renderSeriesDetail(seriesById(parts[1]), ''); }
+    else if (parts[0] === 'series' && parts.length === 3 && seriesById(parts[1]) && /^[A-Za-z]$/.test(parts[2])) { active = 'series'; view = renderSeriesDetail(seriesById(parts[1]), parts[2].toUpperCase()); }
     else if (id === 'about') { active = 'about'; view = renderAbout(); }
     else {
       var a = articles.filter(function (x) { return x.id === id; })[0];

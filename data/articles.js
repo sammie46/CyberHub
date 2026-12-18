@@ -34,7 +34,11 @@ window.ARTICLES = [
     date: '2026-12-03',
     cover: 'images/a-cover.png',
     title: { bg: 'Какво са Agentic AI Attacks? Какво се случва, когато AI може да действа, без да пита', en: 'What Are Agentic AI Attacks? What Happens When AI Can Act Without Asking' },
-    subtitle: { bg: 'Какво става, ако една AI система може да предприема действия от твое име и последва инструкциите на грешния човек?', en: 'What if an AI system can take actions on your behalf — and follows the instructions of the wrong person?' },
+    subtitle: { bg: 'Какво става, ако една AI система може да предприема действия от твое име и последва инструкциите на грешния човек?', en: 'What if an AI system can take actions on your behalf - and follows the instructions of the wrong person?' },
+    keywords: {
+      bg: ['AI агенти', 'agentic AI', 'prompt injection', 'EchoLeak', 'OWASP', 'чатбот'],
+      en: ['AI agents', 'agentic AI', 'prompt injection', 'EchoLeak', 'OWASP', 'chatbot']
+    },
     body: {
       bg: [
         ['p', 'Досега много от нас взаимодействаха с AI основно чрез чатботове: задаваш въпрос, а системата генерира текст. Когато обаче същият този AI има достъп до файловете ти, изпраща имейли или инициира плащания, един грешен резултат може да се превърне в реален инцидент със сигурността.'],
@@ -58,7 +62,7 @@ window.ARTICLES = [
           '**Агентът изпълнява целта на нападателя със собствените си права.** Не е нужен традиционен зловреден софтуер: агентът просто е подведен да злоупотреби със своя легитимен достъп.'
         ]],
         ['h', 'Защо един агент може да бъде измамен?'],
-        ['p', 'За разлика от традиционния софтуер, където кодът и данните са строго разделени, езиковите модели често срещат трудност да разграничат доверените инструкции от злонамерения външен текст. Както предупреждава британският Национален център за киберсигурност (UK NCSC), prompt injection не е като SQL injection и не може надеждно да бъде елиминиран само чрез промени в самия модел. Това създава риск агентът да използва собствените си легитимни привилегии в полза на атакуващ — ситуация, близка до познатия в киберсигурността проблем *confused deputy*.'],
+        ['p', 'За разлика от традиционния софтуер, където кодът и данните са строго разделени, езиковите модели често срещат трудност да разграничат доверените инструкции от злонамерения външен текст. Както предупреждава британският Национален център за киберсигурност (UK NCSC), prompt injection не е като SQL injection и не може надеждно да бъде елиминиран само чрез промени в самия модел. Това създава риск агентът да използва собствените си легитимни привилегии в полза на атакуващ - ситуация, близка до познатия в киберсигурността проблем *confused deputy*.'],
         ['h', 'Кога рискът става критичен?'],
         ['p', 'Изследователят Саймън Уилисън нарича това *Lethal Trifecta* („смъртоносната тройка“): рискът става особено сериозен, когато една AI система комбинира три способности:'],
         ['ul', [
@@ -188,8 +192,22 @@ window.ARTICLES = [
       ]
     },
     sources: {
-      bg: ['OWASP: Top 10 for Agentic Applications 2026', 'UK NCSC: Prompt injection is not SQL injection', 'Simon Willison: The Lethal Trifecta', 'Meta AI: Agents Rule of Two', 'Microsoft: CVE-2025-32711', 'Aim Security: EchoLeak research'],
-      en: ['OWASP: Top 10 for Agentic Applications 2026', 'UK NCSC: Prompt injection is not SQL injection', 'Simon Willison: The Lethal Trifecta', 'Meta AI: Agents Rule of Two', 'Microsoft: CVE-2025-32711', 'Aim Security: EchoLeak research']
+      bg: [
+        { label: 'OWASP: Top 10 for Agentic Applications 2026', url: 'https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/' },
+        { label: 'UK NCSC: Prompt injection is not SQL injection', url: 'https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection' },
+        { label: 'Simon Willison: The Lethal Trifecta', url: 'https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/' },
+        { label: 'Meta AI: Agents Rule of Two', url: 'https://ai.meta.com/blog/practical-ai-agent-security/' },
+        { label: 'Microsoft: CVE-2025-32711', url: 'https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2025-32711' },
+        { label: 'Aim Labs (Cato Networks): EchoLeak research', url: 'https://www.catonetworks.com/blog/breaking-down-echoleak/' }
+      ],
+      en: [
+        { label: 'OWASP: Top 10 for Agentic Applications 2026', url: 'https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/' },
+        { label: 'UK NCSC: Prompt injection is not SQL injection', url: 'https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection' },
+        { label: 'Simon Willison: The Lethal Trifecta', url: 'https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/' },
+        { label: 'Meta AI: Agents Rule of Two', url: 'https://ai.meta.com/blog/practical-ai-agent-security/' },
+        { label: 'Microsoft: CVE-2025-32711', url: 'https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2025-32711' },
+        { label: 'Aim Labs (Cato Networks): EchoLeak research', url: 'https://www.catonetworks.com/blog/breaking-down-echoleak/' }
+      ]
     }
   },
 
@@ -201,6 +219,10 @@ window.ARTICLES = [
     cover: 'images/c-cover.png',
     title: { bg: 'Какво е криптографията? Защо OpenAI, Anthropic и NSA насочиха вниманието си към нея', en: 'What Is Cryptography? Why OpenAI, Anthropic and the NSA Turned Their Attention to It' },
     subtitle: { bg: 'Какво се случва, когато защитните механизми, на които разчита целият интернет, бъдат подложени на нови изпитания, не само от бъдещи квантови компютри, но и от съвременния изкуствен интелект?', en: 'What happens when the safeguards the entire internet relies on face new challenges, not only from future quantum computers but also from modern artificial intelligence?' },
+    keywords: {
+      bg: ['криптография', 'PQC', 'постквантова криптография', 'TLS', 'квантови компютри', 'NIST', 'NSA', 'криптиране'],
+      en: ['cryptography', 'PQC', 'post-quantum cryptography', 'TLS', 'quantum computers', 'NIST', 'NSA', 'encryption']
+    },
     body: {
       bg: [
         ['p', 'До неотдавна преходът към ново поколение криптография изглеждаше като дългосрочна задача, която много организации оставяха за бъдещето. В началото на декември 2026 г. обаче няколко официални изявления от американски институции, OpenAI и Anthropic показаха колко актуална вече е темата.'],
@@ -234,7 +256,7 @@ window.ARTICLES = [
         ['h', 'Защо това има значение?'],
         ['p', 'Откритията на AI моделите и бъдещите квантови компютри поставят различни предизвикателства пред криптографията. AI може да подпомага откриването на слабости в съществуващи системи, докато квантовите компютри застрашават определени широко използвани алгоритми с публичен ключ. И двете тенденции показват колко важно е защитите да могат да се адаптират: преходът към PQC е ключова част от тази подготовка, но не замества нуждата от постоянна оценка и обновяване на останалите механизми:'],
         ['ul', [
-          '**Откриване на слабости с помощта на AI (AI-assisted discovery):** AI модели вече са подпомогнали изследователи в откриването на съществуващи математически слабости — нов фактор, който може да скъси прозореца за реакция на защитниците.',
+          '**Откриване на слабости с помощта на AI (AI-assisted discovery):** AI модели вече са подпомогнали изследователи в откриването на съществуващи математически слабости - нов фактор, който може да скъси прозореца за реакция на защитниците.',
           '**„Събери днес, декриптирай по-късно“ (Harvest Now, Decrypt Later):** атакуващите събират и съхраняват криптирани данни днес с идеята да ги декриптират в бъдеще, когато се появят достатъчно мощни квантови компютри, способни да компрометират уязвимите към квантови атаки механизми за обмен на ключове.',
           '**Данни с дълъг срок на поверителност (Long-lived secrets):** медицински досиета, финансови записи, интелектуална собственост и държавна информация често трябва да останат поверителни десетилетия. Затова те трябва да бъдат сред приоритетите при планирането на миграцията.',
           '**„Довери се днес, фалшифицирай по-късно“ (Trust Now, Forge Later):** описателно название за риска при бъдещо компрометиране на алгоритми за цифрови подписи, което би позволило подправяне на сертификати или софтуерни актуализации, на които системите се доверяват. Това е отделен риск от AI-асистираното откриване на математически слабости.'
@@ -255,7 +277,7 @@ window.ARTICLES = [
         ['p', '**За теб като потребител:**'],
         ['ol', [
           '**Поддържай браузърите, операционната система и приложенията си обновени:** така получаваш важни корекции по сигурността и новите защити, когато доставчиците ги внедрят. Преходът към PQC ще изисква промени не само в отделните устройства, но и в услугите и инфраструктурата зад тях.',
-          '**Следи как доставчиците защитават данните ти:** особено при облачно съхранение, имейл и услуги с чувствителни данни — потърси информация за плановете им за преход към PQC.',
+          '**Следи как доставчиците защитават данните ти:** особено при облачно съхранение, имейл и услуги с чувствителни данни - потърси информация за плановете им за преход към PQC.',
           '**Продължавай да използваш passkeys и MFA:** те остават важна защита срещу компрометиране на акаунти, а passkeys осигуряват и по-добра устойчивост срещу фишинг в сравнение с обикновените пароли.'
         ]],
         ['p', '**За организациите (по насоките на NSA):**'],
@@ -359,6 +381,192 @@ window.ARTICLES = [
         { label: 'NIST: FIPS 203 (ML-KEM)', url: 'https://csrc.nist.gov/pubs/fips/203/final' },
         { label: 'NIST: FIPS 204 (ML-DSA)', url: 'https://csrc.nist.gov/pubs/fips/204/final' },
         { label: 'IETF: RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446' }
+      ]
+    }
+  },
+
+  {
+    id: 'clickfix',
+    seriesId: 'cybersecurity-alphabet',
+    letter: 'C',
+    date: '2026-12-18',
+    cover: 'images/c-clickfix-cover.png',
+    title: {
+      bg: 'Какво е ClickFix? Какво ще стане, ако „решението“ на екрана ви е атаката?',
+      en: 'What Is ClickFix? What If the Fix on Your Screen Is the Attack?'
+    },
+    subtitle: {
+      bg: 'Как фалшива „I am not a robot“ проверка може да ви накара сами да стартирате злонамерена команда на компютъра си - без да сваляте нито един файл?',
+      en: 'How can a fake “I am not a robot” check trick you into running a malicious command on your own computer - without downloading a single file?'
+    },
+    keywords: {
+      bg: ['ClickFix', 'социално инженерство', 'фалшива CAPTCHA', 'клипборд', 'Win + R', 'Run', 'Terminal', 'FileFix', 'TerminalFix', 'mshta', 'PowerShell', 'infostealer', 'session cookies'],
+      en: ['ClickFix', 'social engineering', 'fake CAPTCHA', 'clipboard', 'Win + R', 'Run', 'Terminal', 'FileFix', 'TerminalFix', 'mshta', 'PowerShell', 'infostealer', 'session cookies']
+    },
+    body: {
+      bg: [
+        ['p', 'Опитвате се да отворите документ, да влезете във видеосреща или просто да минете през обичайната проверка **„I am not a robot“**. Вместо познатата отметка, сайтът показва кратка инструкция за „допълнителна верификация“: натиснете Win + R, след това Ctrl + V и накрая Enter.'],
+        ['p', 'Цялото действие отнема секунди. Браузърът не сваля никакъв съмнителен файл, а екранът не показва предупреждение. Въпреки това, в мига, в който натиснете Enter, може вече да сте стартирали злонамерена команда с правата на собствения си потребителски акаунт.'],
+        ['p', 'Добре дошли обратно в *The Cybersecurity Alphabet*, поредицата, в която използвам буквите от азбуката като отправна точка към различни теми от киберсигурността. Този път оставаме при C: ClickFix - техника за социално инженерство, при която „поправката“ на екрана всъщност е самата атака.'],
+        ['h', 'Какво представлява ClickFix?'],
+        ['p', 'ClickFix не е конкретен вирус. За разлика от класическия фишинг, който най-често разчита да кликнете върху линк или да отворите прикачен файл, ClickFix ви подмамва сами да стартирате команда на компютъра си - макар двата подхода често да се комбинират.'],
+        ['q', 'Казано най-просто: вие изпълнявате атаката вместо атакуващия.'],
+        ['p', 'Името е въведено от изследователите на Proofpoint през юни 2024 г. (за кампании, наблюдавани още от март същата година), а в международната класификация MITRE ATT&CK техниката е описана като *Malicious Copy and Paste (T1204.004)*.'],
+        ['h', 'Как работи атаката?'],
+        ['p', 'Сценарият обикновено минава през три кратки стъпки, които разчитат на рутината и бързането в интернет:'],
+        ['ol', [
+          '**Появява се фалшива CAPTCHA, грешка или актуализация.** Попадате на пробит сайт, подвеждаща реклама в търсачка или фишинг линк. На екрана излиза напълно нормално изглеждащо съобщение - проверка за роботи, грешка при отваряне на документ, проблем със звука във видеосреща или фалшив прозорец за системна актуализация.',
+          '**Злонамерена команда попада в клипборда ви.** След клик върху бутона за проверка страницата може сама и незабелязано да запише команда в клипборда (временната памет за копиране) на компютъра ви. В други случаи сайтът ви кара сами да копирате текст, който изглежда безобиден.',
+          '**Командата се стартира директно от вас, затова част от защитите може да я пропуснат.** Тъй като в началото браузърът не сваля съмнителен файл, стандартните филтри за прикачени файлове и изтегляния може да не реагират навреме. Това не прави атаката невидима - веднъж стартирана, командата често оставя следи, които по-модерните антивирусни и корпоративни защити засичат по поведението на програмите и връзките към съмнителни адреси.'
+        ]],
+        ['img', 'images/c-clickfix-captcha.png', 'Пример за фалшива CAPTCHA проверка (ClickFix), която инструктира потребителя да натисне Win + R, Ctrl + V и Enter'],
+        ['p', 'Техниката вече не се ограничава само до прозореца Win + R под Windows. Съществуват варианти, при които потребителят е подведен да постави команда в адресната лента на файловия мениджър (*FileFix*) или директно в команден прозорец (*TerminalFix*). Подобни кампании са документирани и срещу **macOS**, където жертвите са подмамени да стартират команди в Terminal, както и срещу **Linux**.'],
+        ['h', 'Какво виждате и какво всъщност се изпълнява'],
+        ['p', 'Най-хитрият елемент в ClickFix е визуалната измама. При класическия Windows пример прозорецът **Run (Win + R)** побира до около 259 знака, а самото поле е тясно. При определени ClickFix варианти дългият текст може да измести началото на командата извън видимата част на полето, така че потребителят да вижда само подвеждащия текст в края.'],
+        ['img', 'images/c-clickfix-run.png', 'Прозорецът Windows Run (Win + R), в който се вижда само камуфлажният текст # I am not a robot - Verification ID: 9675'],
+        ['p', 'Така в кутийката виждате единствено надписа # I am not a robot - Verification ID: 9675. В действителност поставеният текст може да съдържа три части:'],
+        ['ul', [
+          '**Скрита команда в началото:** например извикване на вграден инструмент на Windows като mshta (с подвеждащ адрес като stage.mp4) или PowerShell.',
+          '**Дълга поредица от празни интервали:** единствената им роля е да избутат истинската команда извън видимата част на полето.',
+          '**Подвеждащ текст в края:** например # I am not a robot..., който служи за камуфлаж и създава усещане за обикновен код за проверка.'
+        ]],
+        ['p', 'Начинът, по който компютърът обработва този допълнителен текст в края, зависи от конкретния инструмент, който се стартира - символът # например се ползва за коментар в PowerShell, но не действа така автоматично за всяка команда в Windows Run.'],
+        ['h', 'Защо това има значение?'],
+        ['p', 'При ClickFix **вие се превръщате в канала за доставка**. Не е нужна софтуерна уязвимост в устройството ви - достатъчен е един правдоподобен прозорец, затова редовните актуализации сами по себе си не ви предпазват напълно.'],
+        ['p', 'Мащабът на атаката се вижда ясно в последните доклади по киберсигурност:'],
+        ['ul', [
+          'Според *Microsoft Digital Defense Report 2025* ClickFix стои зад **47%** от методите за първоначален достъп в известията на Microsoft Defender Experts - пред традиционния фишинг с **35%**.',
+          'В доклада си за 2026 г. Microsoft отчита около **23-кратен ръст** на активността за периода декември 2025 г. - май 2026 г. Само в наблюденията между февруари и началото на май са засечени подадени от атакуващи команди, стартирани на **над 1,1 милиона уникални устройства**, като в **96,3%** от проследените ClickFix прониквания следващата стъпка е била доставяне на зловреден софтуер.',
+          'По данни от наблюденията на **Huntress** за 2025 г. техниката е свързана с **над 53%** от отчетената активност по разпространение на програми за зареждане на вируси (*malware loaders*).'
+        ]],
+        ['p', 'На практика едно невнимателно поставяне може да доведе до:'],
+        ['ul', [
+          '**Заразяване със зловреден софтуер:** често става дума за програми за кражба на данни (*infostealers*, например Lumma и Vidar под Windows или AMOS и MacSync под macOS), които могат да работят и без администраторски права.',
+          '**Откраднати сесийни бисквитки (session cookies):** те пазят активния ви вход в сайтове и могат да позволят на нападател да влезе в акаунта ви без повторно преминаване през двуфакторната защита (MFA). В някои услуги такъв достъп може да остане активен дори след смяна на паролата, ако не излезете от всички активни сесии.',
+          '**Откраднати пароли и лични данни:** в зависимост от конкретния зловреден софтуер и защитите на приложенията, цел могат да станат запазените пароли в браузъра, достъпи до служебни мрежи (VPN), ключове за програмисти и крипто портфейли.',
+          '**Ransomware и програми за отдалечен достъп (RATs):** в корпоративна среда откраднатите достъпи и злоупотребата с инструменти за отдалечено управление (включително легитимен софтуер като NetSupport) могат да отворят път за разпространение в мрежата и криптиране на данни с ransomware.'
+        ]],
+        ['img', 'images/c-clickfix-why-it-matters.png', 'Четири възможни последици от ClickFix: заразяване с malware, откраднати пароли и данни, откраднати сесийни бисквитки, ransomware и RATs'],
+        ['h', 'Потенциални червени флагове'],
+        ['p', 'Не е нужно да разбирате от команди, за да разпознаете капана - ClickFix нарушава нормалното поведение на сайтовете по четири ясни признака:'],
+        ['ul', [
+          '**Страници, които ви карат да отворите системен инструмент:** например Run, Terminal или адресната лента на File Explorer - особено когато следва поставяне на текст.',
+          '**CAPTCHA, която иска да поставите нещо:** нормалната проверка за роботи приключва с клик или избор на картинки вътре в самата страница.',
+          '**Спешни подкани за „поправка на грешка“ или актуализация:** особено когато ви карат да копирате и изпълнявате инструкции ръчно.',
+          '**Неочакван текст в клипборда след „верификация“:** ако забележите команда, която не сте копирали сами, спрете веднага.'
+        ]],
+        ['p', 'Най-сигурният ориентир остава прост: **истинската CAPTCHA никога не изисква да стартирате команда**.'],
+        ['h', 'Как да останем защитени'],
+        ['p', '**За всеки потребител:**'],
+        ['ol', [
+          '**Никога не поставяйте команди, които не разбирате,** особено ако идват от уеб страница или непознато ръководство.',
+          '**Затворете страницата и пропуснете стъпките,** като поддържате системата и браузъра си актуални. В по-новите версии на macOS (26.4 и нагоре) Terminal вече предупреждава при определени рискови опити за поставяне на текст. В Chrome режимът **Enhanced Protection** на Safe Browsing може да помогне за разпознаване на опасни сайтове и изтегляния, но не замества вниманието при изпълнение на команди.',
+          '**Действайте веднага,** ако вече сте стартирали команда. На служебен компютър се свържете незабавно с ИТ или екипа по сигурност и следвайте указанията им. На личен компютър изключете интернета, проверете устройството и сменете паролите и активните си сесии от друго, чисто устройство.'
+        ]],
+        ['p', '**Накратко за ИТ екипите:**'],
+        ['ol', [
+          '**Ограничете ненужните скриптове и прозорци:** прилагайте контрол върху разрешените приложения (като WDAC или AppLocker), ограничете злоупотребата с инструменти като PowerShell и mshta, а при нужда добавете и политика като NoRun като допълнителен слой.',
+          '**Подобрете видимостта:** включете записването на PowerShell команди (*Script Block Logging*) и следете за необичайни процеси и мрежови връзки.',
+          '**Залагайте на поведенческо засичане:** използвайте EDR защита и правила (включително по MITRE DET0340), които свързват действията в браузъра със стартираните веднага след това команди.'
+        ]],
+        ['h', 'Нека обсъдим!'],
+        ['q', 'Когато една уеб страница ви помоли да „поправите“ грешка или да потвърдите, че не сте робот, като поставите команда в Run или Terminal, „решението“ е самата атака. При най-малкото съмнение: затворете таба и никога не поставяйте.'],
+        ['p', 'Срещали ли сте вече фалшива CAPTCHA, която иска да поставите команда в Run или Terminal - или трикът със скритите празни интервали ви изненада? Споделете мнението си в коментарите под поста в LinkedIn.']
+      ],
+      en: [
+        ['p', 'You are trying to open a document, join a video call, or simply pass the usual **“I am not a robot”** check. Instead of the familiar checkbox, the site shows a short instruction for “additional verification”: press Win + R, then Ctrl + V, and finally Enter.'],
+        ['p', 'The whole sequence takes seconds. Your browser does not download any suspicious file, and no warning pops up on screen. Yet the moment you press Enter, you may already have executed a malicious command under your own user account privileges.'],
+        ['p', 'Welcome back to *The Cybersecurity Alphabet*, the series where I use the letters of the alphabet as a starting point for different cybersecurity topics. This time we stay on C: ClickFix - a social engineering technique where the “fix” on your screen is the attack itself.'],
+        ['h', 'What is ClickFix?'],
+        ['p', 'ClickFix is not a specific virus. Unlike classic phishing, which most often relies on clicking a link or opening an attachment, ClickFix tricks you into running a command on your computer yourself - though the two approaches are frequently combined.'],
+        ['q', 'In simple terms: you run the attack for the attacker.'],
+        ['p', 'The name was introduced by Proofpoint researchers in June 2024 (for campaigns observed since March of that year), and in the MITRE ATT&CK framework the technique is catalogued as *Malicious Copy and Paste (T1204.004)*.'],
+        ['h', 'How does it work?'],
+        ['p', 'The scenario usually follows three short steps that exploit routine habits and rushing online:'],
+        ['ol', [
+          '**A fake CAPTCHA, error or update appears.** You land on a compromised site, a misleading search ad, or a phishing link. A believable prompt pops up - a robot check, a document loading error, a video call audio issue, or a fake system update screen.',
+          '**A malicious command lands on your clipboard.** Clicking the verification button can silently write a command to your clipboard using JavaScript. In other variants, the site convinces you to manually copy text that looks harmless.',
+          '**You run it yourself, so some security tools may miss it.** Because the browser does not directly download a suspicious file at stage one, standard attachment and download scanners may not trigger in time. That does not make the attack invisible - once executed, the command often leaves trails that modern antivirus and enterprise defenses detect through process behavior and suspicious network connections.'
+        ]],
+        ['img', 'images/c-clickfix-captcha.png', 'Example of a fake CAPTCHA verification (ClickFix) instructing the user to press Win + R, Ctrl + V and Enter'],
+        ['p', 'The technique is no longer limited to the Windows Win + R dialog. Variants trick users into pasting a command into the File Explorer address bar (*FileFix*) or directly into a command prompt (*TerminalFix*). Similar campaigns have also been documented against **macOS**, luring victims to run commands in Terminal, as well as against **Linux**.'],
+        ['h', 'What you see vs. what actually runs'],
+        ['p', 'The cleverest part of ClickFix is the visual deception. In the classic Windows example, the **Run (Win + R)** box holds up to roughly 259 characters in a narrow field. In certain ClickFix variants, a long pasted string can push the start of the command out of view to the left, leaving only the decoy text visible at the end.'],
+        ['img', 'images/c-clickfix-run.png', 'The Windows Run dialog (Win + R) showing only the camouflage text # I am not a robot - Verification ID: 9675'],
+        ['p', 'All you see in the box is the reassuring label # I am not a robot - Verification ID: 9675. In reality, the pasted text can contain three parts:'],
+        ['ul', [
+          '**A hidden command at the beginning:** for example, invoking a built-in Windows tool such as mshta (pointing to a misleading address like stage.mp4) or PowerShell.',
+          '**A long stretch of blank spaces:** their sole purpose is to push the real command completely out of the visible field.',
+          '**Decoy text at the end:** such as # I am not a robot..., which acts as camouflage and looks like a normal verification code.'
+        ]],
+        ['p', 'How the computer handles this trailing text depends on the specific tool being launched - the # symbol, for example, marks a comment in PowerShell, but does not automatically act as a comment for every command entered in Windows Run.'],
+        ['h', 'Why does it matter?'],
+        ['p', 'With ClickFix, **you become the delivery method**. No software vulnerability on your device is required - a single trusted-looking prompt is enough, which means keeping software updated alone does not fully protect you.'],
+        ['p', 'The scale of the technique is clear in recent cybersecurity reports:'],
+        ['ul', [
+          'According to the *Microsoft Digital Defense Report 2025*, ClickFix accounted for **47%** of initial access methods observed in Microsoft Defender Experts alerts - ahead of traditional phishing at **35%**.',
+          'In its 2026 report, Microsoft recorded an approximately **23-fold increase** in activity between December 2025 and May 2026. In observations between February and early May alone, attacker-supplied commands were seen executed on **over 1.1 million unique devices**, with **96.3%** of tracked ClickFix intrusions leading to malware delivery as the next step.',
+          'According to **Huntress** telemetry for 2025, the technique was linked to **over 53%** of observed malware loader activity.'
+        ]],
+        ['p', 'In practice, one careless paste can lead to:'],
+        ['ul', [
+          '**Malware infection:** often data-stealing programs (*infostealers*, such as Lumma and Vidar on Windows or AMOS and MacSync on macOS) that can run even without administrator rights.',
+          '**Stolen session cookies:** these store your active logins and can allow an attacker to access accounts without going through multi-factor authentication (MFA) again. On some services, such access can remain valid even after a password change unless all active sessions are revoked.',
+          '**Stolen passwords and personal data:** depending on the specific malware and application protections, targets can include browser-saved passwords, corporate VPN profiles, developer keys, and crypto wallets.',
+          '**Ransomware and remote access tools (RATs):** in corporate environments, stolen access and abuse of remote management tools (including legitimate software like NetSupport) can pave the way for lateral movement and ransomware encryption.'
+        ]],
+        ['img', 'images/c-clickfix-why-it-matters.png', 'Four potential consequences of ClickFix: malware infection, stolen passwords and data, stolen session cookies, ransomware and RATs'],
+        ['h', 'Potential red flags'],
+        ['p', 'You do not need to understand command lines to spot the trap - ClickFix breaks how normal websites behave in four clear ways:'],
+        ['ul', [
+          '**Pages asking you to open a system tool:** such as Run, Terminal, or the File Explorer address bar - especially when followed by pasting text.',
+          '**A CAPTCHA that asks you to paste something:** a real robot check finishes with a click or image selection inside the webpage itself.',
+          '**Urgent prompts to “fix an error” or update:** particularly when they instruct you to copy and run steps manually.',
+          '**Unexpected text on your clipboard after “verification”:** if you notice a command you never copied yourself, stop immediately.'
+        ]],
+        ['p', 'The simplest rule still holds: **a legitimate CAPTCHA never requires you to run a command**.'],
+        ['h', 'How to stay safe'],
+        ['p', '**For every user:**'],
+        ['ol', [
+          '**Never paste commands you do not understand,** especially if they come from a webpage or an unfamiliar guide.',
+          '**Close the page and skip the steps,** and keep your operating system and browser up to date. On newer macOS versions (26.4 and later), Terminal warns about certain risky paste actions. In Chrome, Safe Browsing’s **Enhanced Protection** mode can help spot dangerous sites and downloads, though it does not replace caution when running commands.',
+          '**Act immediately** if you already ran a command. On a work computer, contact IT or your security team right away and follow their guidance. On a personal device, disconnect from the internet, check the machine, and change your passwords and revoke active sessions from another clean device.'
+        ]],
+        ['p', '**In brief for IT teams:**'],
+        ['ol', [
+          '**Limit unnecessary scripts and prompts:** enforce application control (such as WDAC or AppLocker), restrict abuse of tools like PowerShell and mshta, and consider policies like NoRun as an extra layer where appropriate.',
+          '**Improve visibility:** enable PowerShell *Script Block Logging* and monitor for unusual processes and outbound network connections.',
+          '**Rely on behavioral detection:** use EDR and detection rules (including MITRE DET0340) that correlate browser activity with immediately spawned command interpreters.'
+        ]],
+        ['h', 'Let’s discuss!'],
+        ['q', 'When a webpage asks you to “fix” an error or prove you are human by pasting a command into Run or Terminal, the fix is the attack. When in doubt: close the tab and never paste.'],
+        ['p', 'Have you ever come across a fake CAPTCHA asking you to paste a command into Run or Terminal - or did the hidden whitespace trick surprise you? Share your thoughts in the comments on LinkedIn.']
+      ]
+    },
+    sources: {
+      bg: [
+        { label: 'MITRE ATT&CK: User Execution: Malicious Copy and Paste (T1204.004)', url: 'https://attack.mitre.org/techniques/T1204/004/' },
+        { label: 'MITRE ATT&CK: Detection Strategy DET0340', url: 'https://attack.mitre.org/detectionstrategies/DET0340/' },
+        { label: 'Proofpoint: From Clipboard to Compromise: A PowerShell Self-Pwn', url: 'https://www.proofpoint.com/us/blog/threat-insight/clipboard-compromise-powershell-self-pwn' },
+        { label: 'Microsoft Security Blog: Think before you Click(Fix): Analyzing the ClickFix social engineering technique', url: 'https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/' },
+        { label: 'Microsoft: Digital Defense Report 2025 (PDF)', url: 'https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/security/Microsoft-Digital-Defense-Report-2025-v4-05Nov25.pdf' },
+        { label: 'Microsoft: Digital Defense Report 2026 (PDF)', url: 'https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Digital-Defense-Report.pdf' },
+        { label: 'Microsoft Security Blog: ClickFix campaign uses fake macOS utilities lures to deliver infostealers', url: 'https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/' },
+        { label: 'Huntress: What Is ClickFix?', url: 'https://www.huntress.com/cybersecurity-101/topic/what-is-clickfix' },
+        { label: 'Apple Platform Security: Terminal and script protections (macOS)', url: 'https://support.apple.com/en-ie/guide/security/sece3b202c4b/web' },
+        { label: 'Google Security Blog: Our latest defenses against evolving web scams', url: 'https://blog.google/security/our-latest-defenses-against-evolving-web-scams/' }
+      ],
+      en: [
+        { label: 'MITRE ATT&CK: User Execution: Malicious Copy and Paste (T1204.004)', url: 'https://attack.mitre.org/techniques/T1204/004/' },
+        { label: 'MITRE ATT&CK: Detection Strategy DET0340', url: 'https://attack.mitre.org/detectionstrategies/DET0340/' },
+        { label: 'Proofpoint: From Clipboard to Compromise: A PowerShell Self-Pwn', url: 'https://www.proofpoint.com/us/blog/threat-insight/clipboard-compromise-powershell-self-pwn' },
+        { label: 'Microsoft Security Blog: Think before you Click(Fix): Analyzing the ClickFix social engineering technique', url: 'https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/' },
+        { label: 'Microsoft: Digital Defense Report 2025 (PDF)', url: 'https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/security/Microsoft-Digital-Defense-Report-2025-v4-05Nov25.pdf' },
+        { label: 'Microsoft: Digital Defense Report 2026 (PDF)', url: 'https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Digital-Defense-Report.pdf' },
+        { label: 'Microsoft Security Blog: ClickFix campaign uses fake macOS utilities lures to deliver infostealers', url: 'https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/' },
+        { label: 'Huntress: What Is ClickFix?', url: 'https://www.huntress.com/cybersecurity-101/topic/what-is-clickfix' },
+        { label: 'Apple Platform Security: Terminal and script protections (macOS)', url: 'https://support.apple.com/en-ie/guide/security/sece3b202c4b/web' },
+        { label: 'Google Security Blog: Our latest defenses against evolving web scams', url: 'https://blog.google/security/our-latest-defenses-against-evolving-web-scams/' }
       ]
     }
   }
